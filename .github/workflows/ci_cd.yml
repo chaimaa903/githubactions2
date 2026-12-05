@@ -1,10 +1,7 @@
 name: CI/CD Pipeline
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -28,7 +25,7 @@ jobs:
       - name: Vérifier le style avec Flake8
         run: flake8 app.py --max-line-length=88
   build:
-    
+    needs: test
     runs-on: ubuntu-latest
 
     steps:
