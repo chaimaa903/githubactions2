@@ -5,7 +5,7 @@ on:
 
 jobs:
   test:
-    runs-on: self-hostedgit 
+    runs-on: self-hosted
 
     steps:
       - name: Récupérer le code
@@ -26,7 +26,7 @@ jobs:
         run: flake8 app.py --max-line-length=88
   build:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Récupérer le code
